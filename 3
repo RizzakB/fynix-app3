@@ -1,0 +1,228 @@
+// FULL PREMIUM FYNIX UI (UPGRADED)
+
+import React, { useEffect, useMemo, useState } from "react";
+
+/* ---------------- DATA ---------------- */
+const goals = [
+  { id: 1, name: "Goa Trip", emoji: "🌊", saved: 3200, target: 8000, accent: "#A78BFA" },
+  { id: 2, name: "Sneakers", emoji: "👟", saved: 1800, target: 2500, accent: "#34D399" },
+];
+
+const rewards = [
+  { title: "Spotify Premium", desc: "3 months free", progress: 60, color: "#1DB954", icon: "🎧" },
+  { title: "Movie Voucher", desc: "Free ticket", progress: 30, color: "#F43F5E", icon: "🎬" },
+  { title: "Souled Store", desc: "₹500 coupon", progress: 80, color: "#38BDF8", icon: "🛍️" },
+];
+
+const offers = [
+  { title: "₹200 Cashback", tag: "Only today", color: "#34D399" },
+  { title: "2x XP Boost", tag: "Limited", color: "#A78BFA" },
+  { title: "Free OTT Trial", tag: "Ends tonight", color: "#F59E0B" },
+];
+
+/* ---------------- HOME ---------------- */
+function Home() {
+  const goal = goals[0];
+  const progress = Math.round((goal.saved / goal.target) * 100);
+
+  return (
+    <div className="screen">
+
+      <div className="hero">
+        <h1>Hey, Rizzak</h1>
+        <p>Your money should feel alive.</p>
+      </div>
+
+      <div className="card big">
+        <h2>Save ₹200 today</h2>
+        <button>Save Now</button>
+      </div>
+
+      <div className="card">
+        <h3>{goal.name}</h3>
+        <div className="bar">
+          <div className="fill" style={{ width: progress + "%", background: goal.accent }} />
+        </div>
+        <p>{progress}% complete</p>
+      </div>
+
+      {/* 🎯 TARGETED REWARDS */}
+      <div className="section">
+        <h2>Targeted Rewards</h2>
+        <div className="scroll">
+          {rewards.map((r) => (
+            <div className="reward-card" key={r.title}>
+              <div className="reward-icon">{r.icon}</div>
+              <h4>{r.title}</h4>
+              <p>{r.desc}</p>
+              <div className="bar">
+                <div className="fill" style={{ width: r.progress + "%", background: r.color }} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ⚡ TODAY OFFERS */}
+      <div className="section">
+        <h2>Today Only</h2>
+        {offers.map((o) => (
+          <div className="offer-card" key={o.title}>
+            <div>
+              <h4>{o.title}</h4>
+              <p>{o.tag}</p>
+            </div>
+            <button style={{ background: o.color }}>Claim</button>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  );
+}
+
+/* ---------------- GROW (FIXED) ---------------- */
+function Grow() {
+  return (
+    <div className="screen">
+
+      <div className="hero">
+        <h1>Grow</h1>
+        <p>Your money working for you</p>
+      </div>
+
+      <div className="card grow">
+        <h2>8% Returns</h2>
+        <p>Compounding + discipline = wealth</p>
+      </div>
+
+      <div className="card">
+        <h3>Auto Save</h3>
+        <button>Enabled</button>
+      </div>
+
+      <div className="card">
+        <h3>Vault</h3>
+        <button>Locked</button>
+      </div>
+
+    </div>
+  );
+}
+
+/* ---------------- ROOT ---------------- */
+export default function App() {
+  const [tab, setTab] = useState("home");
+
+  return (
+    <div className="app">
+
+      {tab === "home" && <Home />}
+      {tab === "grow" && <Grow />}
+
+      <div className="nav">
+        <button onClick={() => setTab("home")}>🏠</button>
+        <button onClick={() => setTab("grow")}>⚡</button>
+      </div>
+
+      <style>{`
+        body {
+          margin:0;
+          background:#050505;
+          color:white;
+          font-family: 'Inter', sans-serif;
+        }
+
+        .screen {
+          padding:20px;
+          padding-bottom:90px;
+        }
+
+        .hero h1 {
+          font-size:28px;
+          font-weight:800;
+        }
+
+        .hero p {
+          color:#777;
+          margin-top:6px;
+        }
+
+        .card {
+          background: linear-gradient(145deg,#111,#0b0b0d);
+          border:1px solid #1c1c20;
+          padding:18px;
+          border-radius:18px;
+          margin-top:14px;
+        }
+
+        .big {
+          background:linear-gradient(145deg,#1a1a1a,#111);
+        }
+
+        button {
+          padding:10px 14px;
+          border:none;
+          border-radius:10px;
+          font-weight:700;
+          cursor:pointer;
+        }
+
+        .bar {
+          height:6px;
+          background:#1a1a1e;
+          border-radius:999px;
+          margin-top:10px;
+        }
+
+        .fill {
+          height:100%;
+          border-radius:999px;
+        }
+
+        .section {
+          margin-top:24px;
+        }
+
+        .scroll {
+          display:flex;
+          gap:12px;
+          overflow-x:auto;
+        }
+
+        .reward-card {
+          min-width:160px;
+          padding:14px;
+          background:#111;
+          border-radius:16px;
+        }
+
+        .reward-icon {
+          font-size:22px;
+        }
+
+        .offer-card {
+          display:flex;
+          justify-content:space-between;
+          align-items:center;
+          background:#111;
+          padding:14px;
+          border-radius:14px;
+          margin-top:10px;
+        }
+
+        .nav {
+          position:fixed;
+          bottom:0;
+          left:0;
+          right:0;
+          display:flex;
+          justify-content:space-around;
+          background:#111;
+          padding:10px;
+        }
+      `}</style>
+
+    </div>
+  );
+}
